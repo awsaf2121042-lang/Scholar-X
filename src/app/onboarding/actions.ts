@@ -21,11 +21,13 @@ export async function saveOnboardingStep(step: number, data: any) {
         update: {
           educationLevel: data.educationLevel,
           hscGpa: data.hscGpa ? parseFloat(data.hscGpa) : null,
+          institutionName: data.institutionName,
         },
         create: {
           userId: user.id,
           educationLevel: data.educationLevel,
           hscGpa: data.hscGpa ? parseFloat(data.hscGpa) : null,
+          institutionName: data.institutionName,
         }
       })
     }
@@ -34,12 +36,14 @@ export async function saveOnboardingStep(step: number, data: any) {
       await prisma.studentProfile.upsert({
         where: { userId: user.id },
         update: {
-          district: data.district,
+          country: data.country,
+          city: data.city,
           familyIncome: data.familyIncome,
         },
         create: {
           userId: user.id,
-          district: data.district,
+          country: data.country,
+          city: data.city,
           familyIncome: data.familyIncome,
         }
       })
@@ -51,11 +55,17 @@ export async function saveOnboardingStep(step: number, data: any) {
         update: {
           ielts: data.ielts ? parseFloat(data.ielts) : null,
           toefl: data.toefl ? parseFloat(data.toefl) : null,
+          duolingo: data.duolingo ? parseInt(data.duolingo, 10) : null,
+          sat: data.sat ? parseInt(data.sat, 10) : null,
+          gre: data.gre ? parseInt(data.gre, 10) : null,
         },
         create: {
           userId: user.id,
           ielts: data.ielts ? parseFloat(data.ielts) : null,
           toefl: data.toefl ? parseFloat(data.toefl) : null,
+          duolingo: data.duolingo ? parseInt(data.duolingo, 10) : null,
+          sat: data.sat ? parseInt(data.sat, 10) : null,
+          gre: data.gre ? parseInt(data.gre, 10) : null,
         }
       })
     }
